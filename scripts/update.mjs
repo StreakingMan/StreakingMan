@@ -1,5 +1,5 @@
 // 定时重画顶部看板 assets/dashboard.<lang>.svg：头像、star / 今年贡献 / PR / issue / followers、
-// 最近 30 天的柱子（含私有仓库的计数）、主要在哪个仓库、最近 3 条公开动态。
+// 最近 30 天的柱子（含私有仓库的计数）、主要在哪个仓库、最近 3 条动态（私有仓库只露表里登记过的显示名）。
 // 用法：GH_TOKEN=… node scripts/update.mjs（Node 18+，无依赖）
 import { writeFileSync } from 'node:fs';
 
@@ -140,11 +140,11 @@ function dashboardSvg(lang) {
   });
   const total30 = recent.contributionCalendar.totalContributions;
   const rx = 790;
-  // 右栏：最近的公开动态（原来单独一排卡片，现在并进看板）
+  // 右栏：最近动态（原来单独一排卡片，现在并进看板）
   const rows = events.length
     ? events.map((ev, i) => {
         const y = 346 + i * 34;
-        const name = ev.owner === USER ? ev.repo : `${ev.owner}/${ev.repo}`;
+        const name = ev.priv ? PRIVATE_NAMES[ev.repo][lang] : ev.owner === USER ? ev.repo : `${ev.owner}/${ev.repo}`;
         const verb = EV_VERB[lang][ev.kind];
         const fit = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
         return `<circle cx="${rx + 13}" cy="${y - 5}" r="13" fill="url(#hotX)"/>
@@ -208,7 +208,7 @@ function dashboardSvg(lang) {
 `;
 }
 
-// ---------- 最近公开动态：画进看板右栏 ----------
+// ---------- 最近动态：画进看板右栏 ----------
 const EV_ICONS = {
   push: 'M12 19V5M5 12l7-7 7 7',
   create: 'M12 5v14M5 12h14',
@@ -221,25 +221,36 @@ const EV_VERB = {
   zh: { push: '推送', create: '新建仓库', release: '发布', merge: '合并 PR', issue: '提了 issue', star: '收藏了' },
   en: { push: 'pushed to', create: 'created', release: 'released', merge: 'merged a PR', issue: 'opened an issue', star: 'starred' },
 };
-const rawEvents = await rest(`/users/${USER}/events/public?per_page=100`);
+// 带令牌读 /users/{user}/events 会连私有仓库的动态一起给。私有的只收 PRIVATE_NAMES 里登记过的自己的仓库，
+// 只露显示名、动作和日期：不挂链接、不写 PR / issue 标题、不写 commit 信息；没登记的整条跳过，免得漏出真实仓库名。
+const rawEvents = await rest(`/users/${USER}/events?per_page=100`);
 const events = [];
 {
   const seen = new Set();
   for (const e of rawEvents) {
     const repo = e.repo.name;
     if (repo === `${USER}/${USER}`) continue; // 主页仓库自己的更新不算
-    let kind = null, detail = '', url = `https://github.com/${repo}`;
+    const [owner, short] = repo.split('/');
+    const priv = e.public === false;
+    if (priv && (owner !== USER || !PRIVATE_NAMES[short])) continue;
+    let kind = null, detail = '', url = priv ? null : `https://github.com/${repo}`;
     if (e.type === 'PushEvent') kind = 'push';
     else if (e.type === 'CreateEvent' && e.payload.ref_type === 'repository') kind = 'create';
     else if (e.type === 'ReleaseEvent') { kind = 'release'; detail = e.payload.release.tag_name; url = e.payload.release.html_url; }
-    else if (e.type === 'PullRequestEvent' && e.payload.action === 'closed' && e.payload.pull_request.merged) { kind = 'merge'; detail = e.payload.pull_request.title; url = e.payload.pull_request.html_url; }
-    else if (e.type === 'IssuesEvent' && e.payload.action === 'opened') { kind = 'issue'; detail = e.payload.issue.title; url = e.payload.issue.html_url; }
+    // PR 合并：现在的动态写成 action 'merged'、不带标题；老格式是 'closed' + merged: true
+    else if (e.type === 'PullRequestEvent' && (e.payload.action === 'merged' || (e.payload.action === 'closed' && e.payload.pull_request?.merged))) kind = 'merge';
+    else if (e.type === 'IssuesEvent' && e.payload.action === 'opened') kind = 'issue';
     else if (e.type === 'WatchEvent') kind = 'star';
     if (!kind) continue;
     const key = `${kind}:${repo}`;
     if (seen.has(key)) continue; // 同一个仓库同一种动作只留最新一条
     seen.add(key);
-    events.push({ kind, repo: repo.replace(`${USER}/`, ''), owner: repo.split('/')[0], date: e.created_at.slice(0, 10), detail, url });
+    if (!priv && (kind === 'merge' || kind === 'issue')) {
+      const n = e.payload.pull_request?.number ?? e.payload.number ?? e.payload.issue?.number;
+      const it = n ? await rest(`/repos/${repo}/${kind === 'merge' ? 'pulls' : 'issues'}/${n}`).catch(() => null) : null;
+      if (it) { detail = it.title; url = it.html_url; }
+    }
+    events.push({ kind, priv, repo: short, owner, date: e.created_at.slice(0, 10), detail, url });
     if (events.length >= 3) break;
   }
 }

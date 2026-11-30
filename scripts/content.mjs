@@ -129,7 +129,7 @@ export const UI = {
   routeSub: { zh: '每条线一个方向，越往上越新。', en: 'One line per area; newer is higher.' },
   demos: { zh: '还能打开的', en: 'Still online' },
   projects: { zh: '其他', en: 'Others' },
-  recent: { zh: '最近的公开动态', en: 'Recent public activity' },
+  recent: { zh: '最近动态', en: 'Recent activity' },
   auto: { zh: '每 6 小时自动更新', en: 'auto-updated every 6 hours' },
   live: { zh: '在线', en: 'Live' },
   repo: { zh: '源码', en: 'Source' },
