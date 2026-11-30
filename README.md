@@ -13,6 +13,7 @@
 <p>
   <a href="https://texas.streakingman.com"><img src="./assets/cards/texas-holdem.zh.svg" width="24%" alt="德州扑克教学"/></a>
   <a href="https://solvable-sheep-game.streakingman.com/"><img src="./assets/cards/solvable-sheep-game.zh.svg" width="24%" alt="能解出来的羊了个羊"/></a>
+  <a href="https://todo.streakingman.com/"><img src="./assets/cards/react-todo-app.zh.svg" width="24%" alt="长颈鹿待办"/></a>
   <a href="https://resume-editor.streakingman.com"><img src="./assets/cards/vue3-resume-editor.zh.svg" width="24%" alt="Vue3 简历编辑器"/></a>
 </p>
 

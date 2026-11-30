@@ -13,6 +13,7 @@
 <p>
   <a href="https://texas.streakingman.com"><img src="./assets/cards/texas-holdem.en.svg" width="24%" alt="Hold'em trainer"/></a>
   <a href="https://solvable-sheep-game.streakingman.com/"><img src="./assets/cards/solvable-sheep-game.en.svg" width="24%" alt="A solvable sheep game"/></a>
+  <a href="https://todo.streakingman.com/"><img src="./assets/cards/react-todo-app.en.svg" width="24%" alt="Giraffe todo"/></a>
   <a href="https://resume-editor.streakingman.com"><img src="./assets/cards/vue3-resume-editor.en.svg" width="24%" alt="Vue 3 resume editor"/></a>
 </p>
 
