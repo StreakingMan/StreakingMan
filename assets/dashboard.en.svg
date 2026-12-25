@@ -72,11 +72,11 @@
     <text x="790" y="319" class="sans" font-size="13" fill="#9ca3af">recent activity</text>
     <circle cx="803" cy="341" r="13" fill="url(#hotX)"/>
       <g transform="translate(795.8,333.8) scale(0.6)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></g>
-      <text x="824" y="346" class="sans" font-size="12" fill="#9ca3af">pushed to <tspan font-size="14" font-weight="700" fill="#fff">Doodle Wars</tspan></text>
-      <text x="1160" y="346" text-anchor="end" class="mono" font-size="11" fill="#fdba74">12-16</text><circle cx="803" cy="375" r="13" fill="url(#hotX)"/>
+      <text x="824" y="346" class="sans" font-size="12" fill="#9ca3af">pushed to <tspan font-size="14" font-weight="700" fill="#fff">streakingman.com</tspan></text>
+      <text x="1160" y="346" text-anchor="end" class="mono" font-size="11" fill="#fdba74">12-24</text><circle cx="803" cy="375" r="13" fill="url(#hotX)"/>
       <g transform="translate(795.8,367.8) scale(0.6)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></g>
-      <text x="824" y="380" class="sans" font-size="12" fill="#9ca3af">pushed to <tspan font-size="14" font-weight="700" fill="#fff">streakingman.com</tspan></text>
-      <text x="1160" y="380" text-anchor="end" class="mono" font-size="11" fill="#fdba74">12-10</text><circle cx="803" cy="409" r="13" fill="url(#hotX)"/>
+      <text x="824" y="380" class="sans" font-size="12" fill="#9ca3af">pushed to <tspan font-size="14" font-weight="700" fill="#fff">Doodle Wars</tspan></text>
+      <text x="1160" y="380" text-anchor="end" class="mono" font-size="11" fill="#fdba74">12-16</text><circle cx="803" cy="409" r="13" fill="url(#hotX)"/>
       <g transform="translate(795.8,401.8) scale(0.6)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 100-20 10 10 0 000 20zM12 7v6M12 16.5v.5"/></g>
       <text x="824" y="414" class="sans" font-size="12" fill="#9ca3af">opened an issue <tspan font-size="14" font-weight="700" fill="#fff">Doodle Wars</tspan></text>
       <text x="1160" y="414" text-anchor="end" class="mono" font-size="11" fill="#fdba74">12-11</text>
